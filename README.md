@@ -13,7 +13,7 @@
 
 
 ## Dependencies:
-> 1. pytest v6.2.5    
+> 1. tkinter GUI toolkit
 
 ## Issues:    
 
@@ -38,6 +38,14 @@
 2. Change directory to the project folder.
 3. Create a virtual env `python -m venv .venv`.
 4. Activate the vitual env depending on your OS.  For example on a linux OS `. .venv/bin/activate`
-5. Install dependencies `python3 -m pip install -r requirements.txt`.
+5. Install dependencies `python3 -m pip install -r requirements.txt`.    
+
+> [!NOTE]
+> This is actually empty, you can skip this...  I would take this time to install tkinter.
+> Its a python module used for displaying the gui..  In most cases if you have never ran a
+> python program that has used it, you probably need to install it.  
+> For Ubuntu: `sudo apt install python3-tk` for Fedora: `sudo dnf install python3-tkinter`
+
 6. run `python3 wygen.py`.
-7. 
+7. generate some cards.
+8. You should find a `cards.txt` file in the folder you executed the program from.

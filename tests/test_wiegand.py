@@ -44,6 +44,6 @@ def test_odd_parity(wygen, card):
 
 
 def test_card_bin_gen(wygen, card):
-    card_bin = wygen.card_bin_gen(card[0], card[1])
+    card_bin = wygen.card_bin_gen(card[1], card[0])
     assert len(card_bin) == len(card[2])
     assert card_bin == card[2]
