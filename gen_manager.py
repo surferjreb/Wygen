@@ -5,11 +5,10 @@ from card_data import CardData
 class GenManager:
     def __init__(self):
         self.card_list = CardData()
+        self.wgen = WiegandGen()
 
     def gen_card_bin(self, cardNumber, fac_code):
-
-        wiegand = WiegandGen()
-        card = wiegand.card_bin_gen(cardNumber, fac_code)
+        card = self.wgen.card_bin_gen(cardNumber, fac_code)
         self.write_to_list(card)
 
     def write_to_list(self, card):
