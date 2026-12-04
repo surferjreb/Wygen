@@ -1,12 +1,20 @@
+""" Generates binary representations for Wiegand card formats.
+    @author: James Brown
+    @date: 2023-10-01
+"""
 
 class WiegandGen:
     def __init__(self):
         self._card = None
 
     def decimalToBinary(self, num):
+        """ Convert a decimal number to binary.  
+        Returns a string without the '0b' prefix.
+        """
         return bin(num).replace("0b", "")
 
     def cNumToBin(self, card):
+        """ Convert a card number to a 16-bit binary string. """
         card = self.decimalToBinary(card)
         card_index = 16
 
@@ -16,6 +24,7 @@ class WiegandGen:
         return card
     
     def add_odd_parity(self, card):
+        """ Calculate odd parity for the binary string."""
         count = 0
     
         for i in card:
@@ -28,6 +37,7 @@ class WiegandGen:
         return card + '1'
 
     def facToBin(self, fac_code):
+        """ Convert a facility code to an 8-bit binary string. """
         fac_bin = self.decimalToBinary(fac_code)
         fac_index = 8
 
@@ -37,6 +47,7 @@ class WiegandGen:
         return fac_bin
         
     def add_even_parity(self, fac):
+        """ Calculate even parity for the binary string."""
         count = 0
 
         for i in fac:
@@ -49,6 +60,7 @@ class WiegandGen:
         return '1' + fac
 
     def card_bin_gen(self, card_number, fac_code):
+        """ Generate a string binary representation for a Wiegand card. """
         fac_bin = self.facToBin(fac_code)
         fac_bin_code = self.add_even_parity(fac_bin)
         c_bin = self.cNumToBin(card_number)
